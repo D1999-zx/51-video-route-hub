@@ -99,7 +99,7 @@
     .route-card.featured::before { content: "推荐"; position: absolute; right: 18px; top: 18px; padding: 5px 8px; border-radius: 999px; color: #0c2d20; background: var(--lime); font-size: 10px; font-weight: 900; }
     .route-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .route-index { color: var(--quiet); font-size: 12px; font-variant-numeric: tabular-nums; }
-    .route-state { display: inline-flex; align-items: center; gap: 6px; color: var(--mint); font-size: 11px; }
+    .route-state { display: inline-flex; align-items: center; gap: 6px; color: var(--mint); font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .route-state::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px rgba(141,255,197,.09); }
     .route-state.pending { color: var(--warm); }
     .route-state.offline { color: var(--danger); }
@@ -425,15 +425,16 @@
         try { await navigator.clipboard.writeText(value); showToast(message); }
         catch { manualCopy(value); }
       };
-      const routeStatusText = (item) => item.status === 'checking' ? '检测中' : item.status === 'offline' ? '暂不可用' : item.latency ? '可用' : '待检测';
+      const routeStatusText = (item) => item.status === 'checking' ? '检测中' : item.status === 'offline' ? '检测失败' : item.latency !== null ? '可用' : '待检测';
       const routeClass = (item) => item.status === 'checking' ? 'pending' : item.status === 'offline' ? 'offline' : '';
+      const routeLatencyText = (item) => item.status === 'checking' ? '正在测量响应时间…' : item.status === 'offline' ? '未能连接，请稍后重试' : item.latency !== null ? item.latency + ' ms' : '等待检测';
       const render = () => {
         grid.innerHTML = routes.map((route, index) => {
           const item = state[index];
           const featured = index === recommended && item.status !== 'offline';
-          const latency = item.latency ? item.latency + ' ms' : '尚未测速';
+          const latency = routeLatencyText(item);
           return `<article class="route-card${featured ? ' featured' : ''}">
-            <div class="route-meta"><span class="route-index">0${route.id} / 04</span><span class="route-state ${routeClass(item)}">${routeStatusText(item)}</span></div>
+            <div class="route-meta"><span class="route-index">0${route.id} / 04</span><span class="route-state ${routeClass(item)}">${routeStatusText(item)}${item.status !== 'offline' && item.status !== 'checking' && item.latency !== null ? ' · ' + item.latency + ' ms' : ''}</span></div>
             <div class="route-name">51视频 · 线路 ${route.id}</div>
             <div class="route-host">${route.host}</div>
             <div class="route-footer"><span class="route-latency">${latency}</span><div class="route-actions"><button class="mini-btn" data-copy="${route.id}" type="button">复制</button><button class="mini-btn" data-open="${route.id}" type="button">打开</button></div></div>
@@ -444,7 +445,7 @@
         $('#signal-score').textContent = available + '/4';
         $('#signal-copy').textContent = available === 4 ? '线路在线' : '部分在线';
         $('#recommended-name').textContent = '线路 0' + (recommended + 1);
-        $('#recommended-latency').textContent = state[recommended].latency ? state[recommended].latency + ' ms' : '待检测';
+        $('#recommended-latency').textContent = routeLatencyText(state[recommended]);
       };
       const setRecommended = () => {
         const candidates = state.map((item, index) => ({ index, latency: item.latency, status: item.status })).filter((item) => item.status !== 'offline');
