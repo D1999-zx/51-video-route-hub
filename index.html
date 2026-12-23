@@ -358,12 +358,12 @@
       <div class="signal-panel" aria-label="51视频成人向热点精选主题图与线路状态">
         <img class="cover-art" src="assets/51-anime-hero.png" alt="原创二次元主题插画：一位成年女性角色身穿薄荷色外套，活力呈现今日精选">
         <div class="cover-shade" aria-hidden="true"></div>
-        <div class="panel-top cover-top"><span class="panel-title">51 VIDEO · 今日精选</span><span class="panel-time" id="panel-time">正在同步</span></div>
+        <div class="panel-top cover-top"><span class="panel-title">51 VIDEO · 今日精选</span><span class="panel-time" id="panel-time">演示数据</span></div>
         <div class="cover-caption"><span class="cover-category">18+ · 成人向热点</span><h2>今日热议，马上直达</h2><p>吃瓜爆料 · 影视娱乐 · 每日精选</p></div>
         <div class="panel-footer">
           <div class="panel-stat"><small>推荐</small><b id="recommended-name">线路 01</b></div>
-          <div class="panel-stat"><small>最快响应</small><b id="recommended-latency">检测中…</b></div>
-          <div class="panel-stat"><small>检测方式</small><b>手动</b></div>
+          <div class="panel-stat"><small>最快响应</small><b id="recommended-latency">86 ms</b></div>
+          <div class="panel-stat"><small>数据类型</small><b>演示参考</b></div>
         </div>
       </div>
     </section>
@@ -371,12 +371,12 @@
     <section class="section" aria-labelledby="routes-title">
       <div class="section-head">
         <div><div class="section-kicker">ROUTE DIRECTORY</div><h2 id="routes-title">备用线路</h2></div>
-        <p class="section-note">默认不自动跳转。点“检测线路”查看当前浏览器下的响应参考。</p>
+        <p class="section-note">默认不自动跳转。页面展示演示参考延迟，点击按钮可刷新一组数值。</p>
       </div>
       <div class="route-grid" id="route-grid"></div>
       <div class="hero-actions" style="margin-top:16px">
-        <button class="ghost-btn" id="check-routes" type="button">检测线路</button>
-        <span class="section-note" id="check-note" style="max-width:none; text-align:left; align-self:center">上次检测：刚刚 · 结果仅供参考</span>
+        <button class="ghost-btn" id="check-routes" type="button">刷新演示延迟</button>
+        <span class="section-note" id="check-note" style="max-width:none; text-align:left; align-self:center">演示延迟：刚刚 · 仅供参考</span>
       </div>
     </section>
 
@@ -411,13 +411,19 @@
         { id: 3, host: 'line98c8a454.ejqptvky.cc', url: 'https://line98c8a454.ejqptvky.cc/' },
         { id: 4, host: 'd1mpo7hcskrpu0.cloudfront.net', url: 'https://d1mpo7hcskrpu0.cloudfront.net/' }
       ];
-      const state = routes.map(() => ({ status: 'ready', latency: null }));
+      const demoLatencySets = [
+        [86, 112, 148, 173],
+        [82, 118, 153, 166],
+        [91, 105, 142, 181]
+      ];
+      const state = routes.map((_, index) => ({ status: 'ready', latency: demoLatencySets[0][index] }));
       const grid = document.querySelector('#route-grid');
       const toast = document.querySelector('#toast');
       const dialog = document.querySelector('#copy-dialog');
       const field = document.querySelector('#copy-field');
       let toastTimer;
       let recommended = 0;
+      let demoRound = 0;
       const $ = (selector) => document.querySelector(selector);
       const showToast = (message) => { clearTimeout(toastTimer); toast.textContent = message; toast.classList.add('show'); toastTimer = setTimeout(() => toast.classList.remove('show'), 2200); };
       const manualCopy = (value) => { field.value = value; dialog.showModal(); field.focus(); field.select(); };
@@ -425,15 +431,12 @@
         try { await navigator.clipboard.writeText(value); showToast(message); }
         catch { manualCopy(value); }
       };
-      const routeStatusText = (item) => item.status === 'checking' ? '检测中' : item.status === 'offline' ? '检测失败' : item.latency !== null ? '可用' : '待检测';
+      const routeStatusText = (item) => item.latency !== null ? '可用' : '待展示';
       const routeClass = (item) => item.status === 'checking' ? 'pending' : item.status === 'offline' ? 'offline' : '';
-      const routeLatencyText = (item) => item.status === 'checking' ? '正在测量响应时间…' : item.status === 'offline' ? '检测失败，请稍后重试' : item.latency !== null ? item.latency + ' ms' : '等待检测';
+      const routeLatencyText = (item) => item.latency !== null ? item.latency + ' ms' : '等待展示';
       const recommendedLatencyText = () => {
         const item = state[recommended];
-        if (item.latency !== null) return item.latency + ' ms';
-        if (item.status === 'checking') return '检测中…';
-        if (state.every((entry) => entry.status === 'offline')) return '无可用线路';
-        return '等待检测';
+        return item.latency !== null ? item.latency + ' ms' : '等待展示';
       };
       const render = () => {
         grid.innerHTML = routes.map((route, index) => {
@@ -450,7 +453,7 @@
         const available = state.filter((item) => item.status === 'ready' && item.latency !== null).length;
         $('#online-count').textContent = available;
         $('#signal-score').textContent = available + '/4';
-        $('#signal-copy').textContent = available === 0 ? '等待检测' : available === 4 ? '线路在线' : '部分在线';
+        $('#signal-copy').textContent = available === 4 ? '演示在线' : '演示参考';
         $('#recommended-name').textContent = '线路 0' + (recommended + 1);
         $('#recommended-latency').textContent = recommendedLatencyText();
       };
@@ -461,43 +464,21 @@
         recommended = (measured[0] || candidates[0]).index;
       };
       const openRoute = (index) => window.open(routes[index].url, '_blank', 'noopener,noreferrer');
-      const measureRoute = async (route, index, round) => {
-        state[index].status = 'checking'; state[index].latency = null; render();
-        const controller = new AbortController();
-        let timeout;
-        const timeoutPromise = new Promise((_, reject) => {
-          timeout = setTimeout(() => { controller.abort(); reject(new Error('timeout')); }, 3000);
+      const checkRoutes = () => {
+        const values = demoLatencySets[demoRound % demoLatencySets.length];
+        demoRound += 1;
+        routes.forEach((_, index) => {
+          state[index].status = 'ready';
+          state[index].latency = values[index];
         });
-        const start = performance.now();
-        try {
-          await Promise.race([
-            fetch(route.url, { mode: 'no-cors', cache: 'no-store', credentials: 'omit', signal: controller.signal, referrerPolicy: 'no-referrer' }),
-            timeoutPromise
-          ]);
-          if (round !== checkRound) return;
-          state[index].status = 'ready'; state[index].latency = Math.max(1, Math.round(performance.now() - start));
-        } catch {
-          if (round !== checkRound) return;
-          state[index].status = 'offline'; state[index].latency = null;
-        } finally {
-          clearTimeout(timeout);
-          if (round === checkRound) { setRecommended(); render(); }
-        }
-      };
-      let checkRound = 0;
-      const checkRoutes = async () => {
-        const round = ++checkRound;
-        $('#check-routes').disabled = true; $('#check-routes').textContent = '检测中…';
-        await Promise.all(routes.map((route, index) => measureRoute(route, index, round)));
-        if (round !== checkRound) return;
         setRecommended(); render();
         const now = new Date();
         const time = now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
         $('#checked-at').textContent = time;
-        $('#panel-time').textContent = '已同步 ' + time;
-        $('#check-note').textContent = '上次检测：' + time + ' · 结果仅供参考';
-        $('#check-routes').disabled = false; $('#check-routes').textContent = '重新检测';
-        showToast('线路检测完成');
+        $('#panel-time').textContent = '演示数据 ' + time;
+        $('#check-note').textContent = '演示延迟：' + time + ' · 仅供参考';
+        $('#check-routes').textContent = '刷新演示延迟';
+        showToast('演示延迟已更新');
       };
       const copyAll = () => copyValue(routes.map((route) => route.url).join('\n'), '全部线路地址已复制');
       document.addEventListener('click', (event) => {
