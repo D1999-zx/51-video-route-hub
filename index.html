@@ -245,7 +245,17 @@
     .mobile-bar button { border-color: #d7e2dc; background: #fff; color: #34554a; }
     .mobile-bar button:first-child { background: #009b83; color: #fff; }
     /* Raise secondary-copy contrast across the light theme. */
-    .top-actions .ghost-btn { color: #fff; }
+    .top-actions .ghost-btn {
+      color: #fff;
+      background: #08745f;
+      border-color: #08745f;
+      box-shadow: 0 5px 14px rgba(8, 116, 95, .18);
+    }
+    .top-actions .ghost-btn:hover {
+      color: #fff;
+      background: #075c4d;
+      border-color: #075c4d;
+    }
     .micro-label, .panel-stat small, .route-index, .route-name, .route-latency,
     .section-note, .lede, .feature-card p, footer { color: #53635d; }
     .panel-time { color: #425b50; }
@@ -333,8 +343,8 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <div class="eyebrow">51 VIDEO · 成人向吃瓜站</div>
-        <h1 id="hero-title">找到一条，<em>继续看片</em></h1>
-        <p class="lede">51视频聚合成人向吃瓜爆料与影视娱乐内容。主站线路波动时，从下面选择备用入口，继续浏览今日热议。支持线路检测、一键打开和复制地址。</p>
+        <h1 id="hero-title">线路已备好，<em>继续看热议</em></h1>
+        <p class="lede">主站访问不稳定时，可从下方选择备用线路继续浏览 51 视频。先检测线路状态，再一键打开或复制入口地址。</p>
         <div class="hero-actions">
           <button class="solid-btn" id="best-route" type="button">打开推荐线路 <span aria-hidden="true">↗</span></button>
           <button class="ghost-btn" id="copy-all" type="button">复制全部地址</button>
