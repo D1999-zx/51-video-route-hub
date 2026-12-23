@@ -267,6 +267,53 @@
       .panel-stat { padding: 10px 8px; }
       .panel-stat b { font-size: 13px; }
     }
+
+    /* Make the 51视频 identity unmistakable in the sticky header. */
+    .brand {
+      gap: 12px;
+      min-height: 48px;
+    }
+    .brand-mark {
+      position: relative;
+      isolation: isolate;
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #c8ffe3 0%, #57e3b5 44%, #0e9f83 100%);
+      color: #10392f;
+      font-size: 23px;
+      font-weight: 950;
+      letter-spacing: -.1em;
+      text-shadow: 0 1px 0 rgba(255,255,255,.32);
+      box-shadow:
+        0 0 0 4px rgba(74,217,179,.16),
+        0 8px 24px rgba(0,155,131,.28);
+    }
+    .brand-mark::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      z-index: -1;
+      border: 1px solid rgba(255,255,255,.64);
+      border-radius: 12px;
+      box-shadow: inset 0 0 0 1px rgba(8,92,73,.12);
+    }
+    .brand-word {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -.055em;
+      text-shadow: 0 2px 16px rgba(0,0,0,.18);
+    }
+    .brand-word b {
+      color: #7df2c1;
+      text-shadow: 0 0 18px rgba(125,242,193,.25);
+    }
+    @media (max-width: 620px) {
+      .brand { gap: 10px; }
+      .brand-mark { width: 40px; height: 40px; border-radius: 13px; font-size: 20px; }
+      .brand-mark::before { border-radius: 10px; }
+      .brand-word { font-size: 20px; }
+    }
   </style>
 </head>
 <body>
@@ -299,7 +346,7 @@
         </div>
       </div>
       <div class="signal-panel" aria-label="51视频成人向热点精选主题图与线路状态">
-        <img class="cover-art" src="assets/51-editorial-cover.svg" alt="主题插画：一位成年女性模特身穿深绿色外套，搭配视频播放卡片与每日精选视觉元素">
+        <img class="cover-art" src="assets/51-anime-hero.png" alt="原创二次元主题插画：一位成年女性角色身穿薄荷色外套，活力呈现今日精选">
         <div class="cover-shade" aria-hidden="true"></div>
         <div class="panel-top cover-top"><span class="panel-title">51 VIDEO · 今日精选</span><span class="panel-time" id="panel-time">正在同步</span></div>
         <div class="cover-caption"><span class="cover-category">18+ · 成人向热点</span><h2>今日热议，马上直达</h2><p>吃瓜爆料 · 影视娱乐 · 每日精选</p></div>
