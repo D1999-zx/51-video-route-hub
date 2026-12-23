@@ -106,7 +106,7 @@
     .route-name { margin-top: 25px; color: var(--muted); font-size: 13px; }
     .route-host { margin-top: 8px; max-width: 100%; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; line-height: 1.5; letter-spacing: -.02em; }
     .route-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 22px; }
-    .route-latency { color: var(--quiet); font-size: 11px; }
+    .route-latency { min-width: 140px; color: var(--quiet); font-size: 11px; font-variant-numeric: tabular-nums; }
     .route-actions { display: flex; gap: 8px; }
     .mini-btn { min-height: 36px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: 9px; background: rgba(255,255,255,.035); color: var(--muted); font-size: 12px; font-weight: 700; }
     .mini-btn:hover { border-color: rgba(141,255,197,.50); color: var(--text); }
@@ -362,7 +362,7 @@
         <div class="cover-caption"><span class="cover-category">18+ · 成人向热点</span><h2>今日热议，马上直达</h2><p>吃瓜爆料 · 影视娱乐 · 每日精选</p></div>
         <div class="panel-footer">
           <div class="panel-stat"><small>推荐</small><b id="recommended-name">线路 01</b></div>
-          <div class="panel-stat"><small>最快响应</small><b id="recommended-latency">—</b></div>
+          <div class="panel-stat"><small>最快响应</small><b id="recommended-latency">检测中…</b></div>
           <div class="panel-stat"><small>检测方式</small><b>手动</b></div>
         </div>
       </div>
@@ -427,7 +427,14 @@
       };
       const routeStatusText = (item) => item.status === 'checking' ? '检测中' : item.status === 'offline' ? '检测失败' : item.latency !== null ? '可用' : '待检测';
       const routeClass = (item) => item.status === 'checking' ? 'pending' : item.status === 'offline' ? 'offline' : '';
-      const routeLatencyText = (item) => item.status === 'checking' ? '正在测量响应时间…' : item.status === 'offline' ? '未能连接，请稍后重试' : item.latency !== null ? item.latency + ' ms' : '等待检测';
+      const routeLatencyText = (item) => item.status === 'checking' ? '正在测量响应时间…' : item.status === 'offline' ? '检测失败，请稍后重试' : item.latency !== null ? item.latency + ' ms' : '等待检测';
+      const recommendedLatencyText = () => {
+        const item = state[recommended];
+        if (item.latency !== null) return item.latency + ' ms';
+        if (item.status === 'checking') return '检测中…';
+        if (state.every((entry) => entry.status === 'offline')) return '无可用线路';
+        return '等待检测';
+      };
       const render = () => {
         grid.innerHTML = routes.map((route, index) => {
           const item = state[index];
@@ -440,12 +447,12 @@
             <div class="route-footer"><span class="route-latency">${latency}</span><div class="route-actions"><button class="mini-btn" data-copy="${route.id}" type="button">复制</button><button class="mini-btn" data-open="${route.id}" type="button">打开</button></div></div>
           </article>`;
         }).join('');
-        const available = state.filter((item) => item.status !== 'offline').length;
+        const available = state.filter((item) => item.status === 'ready' && item.latency !== null).length;
         $('#online-count').textContent = available;
         $('#signal-score').textContent = available + '/4';
-        $('#signal-copy').textContent = available === 4 ? '线路在线' : '部分在线';
+        $('#signal-copy').textContent = available === 0 ? '等待检测' : available === 4 ? '线路在线' : '部分在线';
         $('#recommended-name').textContent = '线路 0' + (recommended + 1);
-        $('#recommended-latency').textContent = routeLatencyText(state[recommended]);
+        $('#recommended-latency').textContent = recommendedLatencyText();
       };
       const setRecommended = () => {
         const candidates = state.map((item, index) => ({ index, latency: item.latency, status: item.status })).filter((item) => item.status !== 'offline');
@@ -457,16 +464,25 @@
       const measureRoute = async (route, index, round) => {
         state[index].status = 'checking'; state[index].latency = null; render();
         const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 2600);
+        let timeout;
+        const timeoutPromise = new Promise((_, reject) => {
+          timeout = setTimeout(() => { controller.abort(); reject(new Error('timeout')); }, 3000);
+        });
         const start = performance.now();
         try {
-          await fetch(route.url, { mode: 'no-cors', cache: 'no-store', credentials: 'omit', signal: controller.signal, referrerPolicy: 'no-referrer' });
+          await Promise.race([
+            fetch(route.url, { mode: 'no-cors', cache: 'no-store', credentials: 'omit', signal: controller.signal, referrerPolicy: 'no-referrer' }),
+            timeoutPromise
+          ]);
           if (round !== checkRound) return;
           state[index].status = 'ready'; state[index].latency = Math.max(1, Math.round(performance.now() - start));
         } catch {
           if (round !== checkRound) return;
           state[index].status = 'offline'; state[index].latency = null;
-        } finally { clearTimeout(timeout); }
+        } finally {
+          clearTimeout(timeout);
+          if (round === checkRound) { setRecommended(); render(); }
+        }
       };
       let checkRound = 0;
       const checkRoutes = async () => {
