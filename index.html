@@ -165,7 +165,7 @@
       .route-card { min-height: 202px; }
       .feature-card { padding: 18px; }
       .footer-inner { flex-direction: column; gap: 8px; }
-      .mobile-bar { position: fixed; display: grid; grid-template-columns: 1.1fr .9fr; gap: 8px; left: 0; right: 0; bottom: 0; z-index: 4; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(9,15,13,.88); backdrop-filter: blur(18px); }
+      .mobile-bar { position: fixed; display: grid; grid-template-columns: 1fr; gap: 8px; left: 0; right: 0; bottom: 0; z-index: 4; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(9,15,13,.88); backdrop-filter: blur(18px); }
       .mobile-bar button { min-height: 44px; border-radius: 12px; border: 1px solid var(--line-strong); background: rgba(255,255,255,.04); color: var(--text); font-weight: 800; font-size: 13px; }
       .mobile-bar button:first-child { border: 0; background: linear-gradient(135deg, var(--mint), var(--lime)); color: #11281f; }
       .toast { bottom: 82px; }
@@ -347,7 +347,6 @@
         <p class="lede">热议话题、影视娱乐和成人向精选，轻松看看最近的好内容。</p>
         <div class="hero-actions">
           <button class="solid-btn" id="best-route" type="button">打开推荐线路 <span aria-hidden="true">↗</span></button>
-          <button class="ghost-btn" id="copy-all" type="button">复制全部地址</button>
         </div>
         <div class="micro-grid" aria-label="服务摘要">
           <div class="micro-card"><div class="micro-label">当前线路</div><div class="micro-value"><span id="online-count">4</span> 条可用</div></div>
@@ -396,7 +395,7 @@
   <footer>
     <div class="shell footer-inner"><span>51视频地址服务中心 · 面向成年用户 · 主题图为虚构成年女性插画</span><span><a href="https://51sptv.com/" target="_blank" rel="noopener noreferrer">51sptv.com</a> · 请收藏本页以便下次访问</span></div>
   </footer>
-  <div class="mobile-bar"><button id="mobile-best" type="button">打开推荐线路</button><button id="mobile-copy" type="button">复制全部地址</button></div>
+  <div class="mobile-bar"><button id="mobile-best" type="button">打开推荐线路</button></div>
 
   <dialog id="copy-dialog">
     <form method="dialog"><p>浏览器没有允许自动复制，请长按或使用键盘复制下方地址。</p><textarea id="copy-field" rows="5" readonly aria-label="待复制地址"></textarea><button class="mini-btn" value="close">关闭</button></form>
@@ -480,15 +479,12 @@
         $('#check-routes').textContent = '刷新演示延迟';
         showToast('演示延迟已更新');
       };
-      const copyAll = () => copyValue(routes.map((route) => route.url).join('\n'), '全部线路地址已复制');
       document.addEventListener('click', (event) => {
         const button = event.target.closest('button');
         if (!button) return;
         if (button.dataset.copy) copyValue(routes[Number(button.dataset.copy) - 1].url, '线路地址已复制');
         if (button.dataset.open) openRoute(Number(button.dataset.open) - 1);
       });
-      $('#copy-all').addEventListener('click', copyAll);
-      $('#mobile-copy').addEventListener('click', copyAll);
       $('#best-route').addEventListener('click', () => openRoute(recommended));
       $('#mobile-best').addEventListener('click', () => openRoute(recommended));
       $('#check-routes').addEventListener('click', checkRoutes);
