@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b1110">
-  <meta name="description" content="51视频地址服务中心，提供备用线路、线路检测与一键复制。">
+  <meta name="description" content="51视频成人向吃瓜与影视娱乐地址服务中心，提供备用线路、线路检测与一键复制。">
   <title>51视频 · 地址服务中心</title>
   <style>
     :root {
@@ -171,6 +171,88 @@
       .toast { bottom: 82px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+    /* 51 Video home 2.0 palette: light canvas, white cards, deep teal brand header. */
+    :root {
+      color-scheme: light;
+      --bg: #f5f6f8; --panel: #fff; --panel-2: #fff; --panel-3: #e4f5f0;
+      --line: #e5e8ec; --line-strong: #d1ded9;
+      --text: #1d2630; --muted: #74808c; --quiet: #8b969f;
+      --mint: #009b83; --mint-2: #00a98e; --lime: #d4f6e8;
+      --warm: #ad7a31; --danger: #c64f50;
+      --shadow: 0 16px 45px rgba(24, 49, 42, .10);
+    }
+    body {
+      background: radial-gradient(circle at 88% 6%, rgba(0,155,131,.08), transparent 25rem), #f5f6f8;
+      color: var(--text);
+    }
+    .topbar { background: #172b2b; border-color: #27413c; }
+    .brand-mark { background: #4ad9b3; color: #15332b; box-shadow: 0 0 0 5px rgba(74,217,179,.10); }
+    .brand-word { color: #f3fbf7; }
+    .brand-word b { color: #4ad9b3; }
+    .status-pill { border-color: #44685b; color: #c1d4cc; background: rgba(255,255,255,.045); }
+    .ghost-btn { border-color: #44685b; background: transparent; color: #e5f2ee; }
+    .ghost-btn:hover { background: rgba(255,255,255,.08); border-color: #68a68e; }
+    .solid-btn { background: #009b83; color: #fff; box-shadow: 0 8px 20px rgba(0,155,131,.16); }
+    .solid-btn:hover { filter: brightness(1.08); }
+    .micro-card, .route-card, .feature-card { background: #fff; border-color: var(--line); }
+    .micro-card { box-shadow: 0 5px 18px rgba(25,48,41,.035); }
+    .micro-label, .panel-time, .route-latency { color: var(--muted); }
+    .micro-value span, .section-kicker, .eyebrow { color: #009b83; }
+    .eyebrow::before { background: #009b83; box-shadow: none; }
+    h1 em { color: #009b83; }
+    .lede, .section-note, .feature-card p { color: #65736e; }
+    .signal-panel {
+      min-height: 430px; padding: 0; border-color: #d6e4de; border-radius: 22px;
+      background: #deeee6; box-shadow: 0 18px 42px rgba(31,74,59,.10);
+    }
+    .signal-panel::before, .signal-panel::after { display: none; }
+    .cover-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .cover-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,48,39,.02) 18%, rgba(12,36,30,.08) 48%, rgba(14,35,29,.74) 100%); }
+    .cover-top { position: absolute; left: 17px; right: 17px; top: 17px; z-index: 2; align-items: start; }
+    .panel-title { padding: 8px 11px; border: 1px solid rgba(255,255,255,.84); border-radius: 999px; background: rgba(255,255,255,.86); color: #176b58; font-size: 11px; font-weight: 800; letter-spacing: .035em; text-transform: none; backdrop-filter: blur(12px); }
+    .panel-time { padding: 8px 10px; border-radius: 999px; background: rgba(255,255,255,.82); color: #526c61; font-size: 10px; backdrop-filter: blur(12px); }
+    .cover-caption { position: absolute; left: 20px; right: 20px; bottom: 99px; z-index: 2; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.26); }
+    .cover-category { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border: 1px solid rgba(255,255,255,.42); border-radius: 7px; background: rgba(19,67,54,.70); font-size: 10px; font-weight: 800; letter-spacing: .04em; }
+    .cover-caption h2 { margin: 11px 0 3px; font-size: clamp(23px, 2.2vw, 30px); line-height: 1.2; letter-spacing: -.045em; }
+    .cover-caption p { margin: 0; color: rgba(255,255,255,.88); font-size: 12px; }
+    .panel-footer { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 2; }
+    .panel-stat { border-color: rgba(255,255,255,.88); background: rgba(255,255,255,.91); box-shadow: 0 4px 16px rgba(15,44,35,.06); }
+    .panel-stat small { color: #77847f; }
+    .panel-stat b { color: #1d342c; }
+    .route-card { box-shadow: 0 6px 20px rgba(25,48,41,.035); }
+    .route-card:hover { border-color: #a9d9c9; background: #fff; box-shadow: 0 12px 28px rgba(28,84,66,.09); }
+    .route-card.featured { border-color: #9edac6; background: linear-gradient(160deg, #fff, #f2fbf7); box-shadow: inset 0 0 0 1px rgba(0,155,131,.035), 0 12px 30px rgba(0,155,131,.07); }
+    .route-card.featured::before { color: #fff; background: #009b83; }
+    .route-index, .route-name { color: #7a858d; }
+    .route-host { color: #24352e; }
+    .route-state { color: #008d77; }
+    .route-state::before { box-shadow: 0 0 0 4px rgba(0,155,131,.09); }
+    .mini-btn { border-color: #dfe7e3; background: #f8faf9; color: #53645d; }
+    .mini-btn:hover { border-color: #9edac6; color: #007e6c; }
+    .feature-card.app { background: linear-gradient(135deg, #edf8f3, #fff); border-color: #cde7db; }
+    .feature-card.mail { background: linear-gradient(135deg, #fffaf1, #fff); border-color: #eee5d5; }
+    .feature-icon { background: #e4f5f0; color: #009b83; }
+    .feature-card.mail .feature-icon { background: #f8efd9; color: #a67831; }
+    .mail-address { color: #94702f; }
+    footer { border-color: #e1e6e8; color: #7b878f; }
+    .footer-inner a { color: #008d77; }
+    .toast { border-color: #d7e4df; background: #fff; color: #1d342c; }
+    dialog { border-color: #d8e4df; background: #fff; color: #1d2630; }
+    dialog p { color: #65736e; }
+    dialog textarea { border-color: #d5e2dc; background: #f7faf8; color: #1d2630; }
+    .mobile-bar { border-color: #dce5e0; background: rgba(255,255,255,.94); box-shadow: 0 -8px 30px rgba(26,56,45,.08); }
+    .mobile-bar button { border-color: #d7e2dc; background: #fff; color: #34554a; }
+    .mobile-bar button:first-child { background: #009b83; color: #fff; }
+    @media (max-width: 620px) {
+      .topbar { background: #172b2b; }
+      .signal-panel { min-height: 350px; }
+      .cover-caption { bottom: 95px; left: 16px; right: 16px; }
+      .cover-caption h2 { font-size: 25px; }
+      .panel-footer { left: 10px; right: 10px; bottom: 10px; gap: 6px; }
+      .panel-stat { padding: 10px 8px; }
+      .panel-stat b { font-size: 13px; }
+    }
   </style>
 </head>
 <body>
@@ -189,9 +271,9 @@
   <main class="shell">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <div class="eyebrow">51 VIDEO · ACCESS HUB</div>
+        <div class="eyebrow">51 VIDEO · 成人向吃瓜站</div>
         <h1 id="hero-title">找到一条，<em>继续看片</em></h1>
-        <p class="lede">主站线路波动时，从下面选一条更顺手的入口。页面会帮你标记推荐线路，支持一键打开、复制和重新检测，手机端也能快速完成操作。</p>
+        <p class="lede">51视频聚合成人向吃瓜爆料与影视娱乐内容。主站线路波动时，从下面选择备用入口，继续浏览今日热议。支持线路检测、一键打开和复制地址。</p>
         <div class="hero-actions">
           <button class="solid-btn" id="best-route" type="button">打开推荐线路 <span aria-hidden="true">↗</span></button>
           <button class="ghost-btn" id="copy-all" type="button">复制全部地址</button>
@@ -202,9 +284,11 @@
           <div class="micro-card"><div class="micro-label">操作耗时</div><div class="micro-value">约 <span>10</span> 秒</div></div>
         </div>
       </div>
-      <div class="signal-panel" aria-label="线路服务状态">
-        <div class="panel-top"><span class="panel-title">LIVE ROUTE SIGNAL</span><span class="panel-time" id="panel-time">正在同步</span></div>
-        <div class="orb-wrap"><div class="orb"><div class="orb-core"><div><strong id="signal-score">4/4</strong><span id="signal-copy">线路在线</span></div></div></div></div>
+      <div class="signal-panel" aria-label="51视频成人向热点精选主题图与线路状态">
+        <img class="cover-art" src="assets/51-editorial-cover.svg" alt="主题插画：一位成年女性模特身穿深绿色外套，搭配视频播放卡片与每日精选视觉元素">
+        <div class="cover-shade" aria-hidden="true"></div>
+        <div class="panel-top cover-top"><span class="panel-title">51 VIDEO · 今日精选</span><span class="panel-time" id="panel-time">正在同步</span></div>
+        <div class="cover-caption"><span class="cover-category">18+ · 成人向热点</span><h2>今日热议，马上直达</h2><p>吃瓜爆料 · 影视娱乐 · 每日精选</p></div>
         <div class="panel-footer">
           <div class="panel-stat"><small>推荐</small><b id="recommended-name">线路 01</b></div>
           <div class="panel-stat"><small>最快响应</small><b id="recommended-latency">—</b></div>
@@ -239,7 +323,7 @@
     </section>
   </main>
   <footer>
-    <div class="shell footer-inner"><span>51视频地址服务中心 · 仅用于线路切换与地址保存</span><span><a href="https://51sptv.com/" target="_blank" rel="noopener noreferrer">51sptv.com</a> · 请收藏本页以便下次访问</span></div>
+    <div class="shell footer-inner"><span>51视频地址服务中心 · 本页面向成年用户 · 主题图为虚构成年女性插画</span><span><a href="https://51sptv.com/" target="_blank" rel="noopener noreferrer">51sptv.com</a> · 请收藏本页以便下次访问</span></div>
   </footer>
   <div class="mobile-bar"><button id="mobile-best" type="button">打开推荐线路</button><button id="mobile-copy" type="button">复制全部地址</button></div>
 
