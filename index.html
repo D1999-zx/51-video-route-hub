@@ -224,6 +224,56 @@
       .route-card .latency { font-size: 13px; }
       .open { padding: 0 8px; }
     }
+    /* Content directory */
+    .channels { margin-top: 30px; }
+    .channel-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; margin: 0 2px 15px; }
+    #channels-title { font-size: 22px; letter-spacing: -.035em; }
+    .channel-filters { display: flex; align-items: center; gap: 4px; }
+    .channel-filters[hidden], .channel-link[hidden] { display: none; }
+    .channel-filters button { font-size: 14px; font-weight: 650; min-height: 36px; padding: 0 15px; border-radius: 10px; color: var(--muted); }
+    .channel-filters button[aria-pressed="true"] { background: #d6f2e9; color: #00604f; }
+    .channel-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+    .channel-link { display: block; overflow: hidden; min-width: 0; border-radius: 17px; background: white; box-shadow: 0 3px 14px #122d2806; border: 1px solid var(--line); }
+    .channel-link img { display: block; width: 100%; height: auto; aspect-ratio: 560 / 264; object-fit: cover; }
+    .channel-copy { display: block; padding: 13px 16px 15px; }
+    .channel-name { display: flex; align-items: center; justify-content: space-between; gap: 3px; font-size: 17px; line-height: 1.4; font-weight: 750; }
+    .channel-name svg { width: 18px; height: 18px; color: #087864; }
+    .channel-description { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    @media (hover: hover) {
+      .channel-link:hover { border-color: #72bfae; box-shadow: 0 8px 22px #0b695213; }
+      .channel-link:hover .channel-name, .channel-filters button:hover { color: #006450; }
+    }
+    @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+      .channel-link { transition: box-shadow .18s, transform .18s, border-color .18s; }
+      .channel-link:hover { transform: translateY(-3px); }
+    }
+    @media (max-width: 980px) {
+      .channel-grid { gap: 12px; }
+      .channel-copy { padding: 11px 12px 13px; }
+    }
+    @media (max-width: 880px) {
+      .channel-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 620px) {
+      .channels { margin-top: 22px; }
+      .channel-heading { margin: 0 0 12px; gap: 7px 10px; }
+      #channels-title { font-size: 19px; }
+      .channel-filters { gap: 1px; }
+      .channel-filters button { padding: 0 10px; font-size: 13px; }
+      .channel-grid { gap: 11px; }
+      .channel-link { border-radius: 14px; }
+      .channel-copy { padding: 10px 11px 12px; }
+      .channel-name { font-size: 16px; }
+      .channel-description { font-size: 12px; margin-top: 3px; }
+    }
+    @media (max-width: 410px) {
+      .channel-filters { width: 100%; }
+      .channel-filters button { flex: 1; padding: 0 5px; }
+      .channel-grid { gap: 10px; }
+      .channel-copy { padding: 9px 10px 11px; }
+      .channel-name { font-size: 15px; }
+      .channel-name svg { width: 16px; height: 16px; }
+    }
   </style>
 </head>
 <body>
@@ -297,6 +347,76 @@
       <div class="mail-text"><svg class="icon" focusable="false" aria-hidden="true"><use href="#i-mail"/></svg><strong>获取最新地址</strong><span>向以下邮箱发送任意内容即可获取。</span></div>
       <a class="mail-link" href="mailto:51sp1@proton.me">51sp1@proton.me <svg class="icon" focusable="false" aria-hidden="true"><use href="#i-open"/></svg></a>
     </section>
+    <nav class="channels" aria-labelledby="channels-title">
+      <div class="channel-heading">
+        <h2 id="channels-title">内容分类</h2>
+        <div class="channel-filters" role="group" aria-label="筛选内容分类" hidden>
+          <button type="button" data-group="all" aria-pressed="true" aria-controls="channel-grid">全部</button>
+          <button type="button" data-group="热点" aria-pressed="false" aria-controls="channel-grid">热点</button>
+          <button type="button" data-group="短剧" aria-pressed="false" aria-controls="channel-grid">短剧</button>
+          <button type="button" data-group="原创" aria-pressed="false" aria-controls="channel-grid">原创</button>
+          <button type="button" data-group="娱乐" aria-pressed="false" aria-controls="channel-grid">娱乐</button>
+        </div>
+      </div>
+      <div class="channel-grid" id="channel-grid">
+        <a class="channel-link" data-channel="热点" href="https://51sptv.com/category/wpcz/" target="_blank" rel="noopener noreferrer">
+          <img src="assets/channels/wpcz.svg" width="560" height="264" alt="" loading="lazy" decoding="async">
+          <span class="channel-copy">
+            <strong class="channel-name">今日推荐<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-open"/></svg></strong>
+            <span class="channel-description">今日热门内容精选</span>
+          </span>
+        </a>
+        <a class="channel-link" data-channel="热点" href="https://51sptv.com/category/rdsj/" target="_blank" rel="noopener noreferrer">
+          <img src="assets/channels/rdsj.svg" width="560" height="264" alt="" loading="lazy" decoding="async">
+          <span class="channel-copy">
+            <strong class="channel-name">吃瓜爆料<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-open"/></svg></strong>
+            <span class="channel-description">热门事件与后续进展</span>
+          </span>
+        </a>
+        <a class="channel-link" data-channel="短剧" href="https://51sptv.com/category/aisj/" target="_blank" rel="noopener noreferrer">
+          <img src="assets/channels/aisj.svg" width="560" height="264" alt="" loading="lazy" decoding="async">
+          <span class="channel-copy">
+            <strong class="channel-name">AI 短剧<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-open"/></svg></strong>
+            <span class="channel-description">AI 演绎的短篇故事</span>
+          </span>
+        </a>
+        <a class="channel-link" data-channel="短剧" href="https://51sptv.com/category/dyds/" target="_blank" rel="noopener noreferrer">
+          <img src="assets/channels/dyds.svg" width="560" height="264" alt="" loading="lazy" decoding="async">
+          <span class="channel-copy">
+            <strong class="channel-name">短剧影视<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-open"/></svg></strong>
+            <span class="channel-description">剧情短片与连载剧集</span>
+          </span>
+        </a>
+        <a class="channel-link" data-channel="原创" href="https://51sptv.com/category/51yc/" target="_blank" rel="noopener noreferrer">
+          <img src="assets/channels/51yc.svg" width="560" height="264" alt="" loading="lazy" decoding="async">
+          <span class="channel-copy">
+            <strong class="channel-name">51 原创<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-open"/></svg></strong>
+            <span class="channel-description">站内原创影像作品</span>
+          </span>
+        </a>
+        <a class="channel-link" data-channel="原创" href="https://51sptv.com/category/pmv/" target="_blank" rel="noopener noreferrer">
+          <img src="assets/channels/pmv.svg" width="560" height="264" alt="" loading="lazy" decoding="async">
+          <span class="channel-copy">
+            <strong class="channel-name">PMV 混剪<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-open"/></svg></strong>
+            <span class="channel-description">跟着节拍看精彩片段</span>
+          </span>
+        </a>
+        <a class="channel-link" data-channel="娱乐" href="https://51sptv.com/category/ysyl/" target="_blank" rel="noopener noreferrer">
+          <img src="assets/channels/ysyl.svg" width="560" height="264" alt="" loading="lazy" decoding="async">
+          <span class="channel-copy">
+            <strong class="channel-name">看片娱乐<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-open"/></svg></strong>
+            <span class="channel-description">轻松有趣的短视频</span>
+          </span>
+        </a>
+        <a class="channel-link" data-channel="娱乐" href="https://51sptv.com/category/qubk/" target="_blank" rel="noopener noreferrer">
+          <img src="assets/channels/qubk.svg" width="560" height="264" alt="" loading="lazy" decoding="async">
+          <span class="channel-copy">
+            <strong class="channel-name">奇趣百科<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-open"/></svg></strong>
+            <span class="channel-description">小众话题与冷知识</span>
+          </span>
+        </a>
+      </div>
+    </nav>
   </main>
   <footer class="shell">51视频 · 仅限成年用户访问 · 延迟为演示数据</footer>
   <div class="mobile-bar actions">
@@ -382,6 +502,21 @@
       });
       $('#favorite').addEventListener('click', () => showToast('请使用浏览器菜单收藏本页'));
       render();
+      const filters = $('.channel-filters');
+      const channels = document.querySelectorAll('.channel-link');
+      filters.addEventListener('click', event => {
+        const selected = event.target.closest('button[data-group]');
+        if (!selected) return;
+        const group = selected.dataset.group;
+        filters.querySelectorAll('button').forEach(button => {
+          button.setAttribute('aria-pressed', String(button === selected));
+        });
+        channels.forEach(link => {
+          link.hidden = group !== 'all' && link.dataset.channel !== group;
+        });
+      });
+      filters.hidden = false;
+
       const bar = $('.mobile-bar');
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(([entry]) => {
