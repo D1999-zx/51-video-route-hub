@@ -106,6 +106,7 @@
     .download { color: #006b59; border: 1px solid #8ccabd; background: #fff; }
     .section-head { display: flex; align-items: center; justify-content: space-between; margin: 21px 2px 11px; }
     #routes-title { font-size: 22px; letter-spacing: -.035em; }
+    .config-note { display: inline-block; margin-left: 7px; padding: 2px 7px; vertical-align: .16em; border-radius: 6px; background: #e4f1ed; color: #345c53; font-size: .56em; font-weight: 650; line-height: 1.55; letter-spacing: 0; white-space: nowrap; }
     .refresh { font-size: 14px; color: var(--teal); font-weight: 650; gap: 6px; min-height: 40px; }
     .route-grid { padding: 0 24px; }
     .route-card { display: grid; grid-template-columns: minmax(0,1fr) 94px auto auto; gap: 20px; align-items: center; padding: 17px 0; }
@@ -368,7 +369,7 @@
         </section>
         <section aria-labelledby="routes-title">
           <div class="section-head">
-            <h2 id="routes-title">备用线路</h2>
+            <h2 id="routes-title">备用线路<small class="config-note">（需要支持后台配置）</small></h2>
             <button class="refresh" id="check-routes" type="button"><svg class="icon" focusable="false" aria-hidden="true"><use href="#i-refresh"/></svg>刷新演示延迟</button>
           </div>
           <div class="route-grid panel" id="route-grid"></div>
@@ -388,7 +389,7 @@
       <a class="mail-link" href="mailto:51sp1@proton.me">51sp1@proton.me <svg class="icon" focusable="false" aria-hidden="true"><use href="#i-open"/></svg></a>
     </section>
     <nav class="channels" aria-labelledby="channels-title">
-      <h2 id="channels-title">内容分类</h2>
+      <h2 id="channels-title">内容分类<small class="config-note">（需要支持后台配置）</small></h2>
       <div class="channel-grid" id="channel-grid">
         <a class="channel-link" href="https://51sptv.com/category/wpcz/" target="_blank" rel="noopener noreferrer">
           <img src="assets/channels/wpcz.svg" width="560" height="264" alt="" loading="lazy" decoding="async">
@@ -450,7 +451,7 @@
     </nav>
     <section class="faq" id="faq" aria-labelledby="faq-title">
       <p class="faq-label" lang="en">FAQ</p>
-      <h2 id="faq-title">常见问题</h2>
+      <h2 id="faq-title">常见问题<small class="config-note">（需要支持后台配置）</small></h2>
       <p class="faq-intro">了解如何收藏入口、切换线路和找回最新地址。</p>
       <div class="faq-grid">
         <article class="faq-card panel">
